@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>だっしゅつゲーム 全ステージ</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#140c10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="だっしゅつゲーム">
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ac:#f0b45c;--pn:rgba(28,17,22,.82);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#140c10;color:#fff;font:500 16px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+button{font:inherit;font-weight:700;color:#fff;background:var(--pn);border:1px solid rgba(255,255,255,.22);border-radius:12px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:active{transform:translateY(1px)}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+[hidden]{display:none!important}
+#top{position:fixed;left:0;right:0;top:0;padding:calc(10px + var(--st)) 12px 0;display:grid;gap:8px;max-width:760px;margin:auto;pointer-events:none}
+#top button{pointer-events:auto}
+#bar{display:flex;gap:8px;align-items:center}
+#bar b{flex:1;text-align:center;font:700 19px/1.2 "Kaisei Decol",serif;text-shadow:0 2px 8px #000}
+#bar:has(#rd:not([hidden])) b{font-size:16px;white-space:nowrap}#nav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+#nav button{padding:6px 2px;white-space:nowrap}#nav:empty{display:none}
+#nav button[aria-current=true]{background:var(--ac);color:#21130c;border-color:transparent}
+#bot{position:fixed;left:0;right:0;bottom:0;padding:0 12px calc(12px + var(--sb));max-width:640px;margin:auto;display:grid;gap:8px;pointer-events:none}
+#bot>*{pointer-events:auto}
+#tools{display:flex;gap:8px;justify-content:center;pointer-events:none}
+#tools button{padding:6px 10px;pointer-events:auto;white-space:nowrap;flex:none}
+#tools .ar{width:50px;padding:0}
+.ar svg{width:22px;height:22px;display:block;margin:auto;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#panel{background:var(--pn);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 16px;text-align:center;min-height:76px;display:grid;align-content:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#panel{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+#panel b{color:var(--ac);font-size:18px}
+#panel .big{font:700 30px/1.3 "Kaisei Decol",serif;letter-spacing:.22em;margin:2px 0 6px .22em}
+.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.keys button{font-size:21px;padding:2px;background:linear-gradient(#fdf6e8,#d9c9ac);color:#2a1a14;border:0;border-bottom:3px solid #8d7859}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.ch button{background:linear-gradient(#ffd766,#f0b02c);color:#2a1a10;border:0;border-bottom:3px solid #a06a10;font-size:18px;line-height:1.3}.ch small{display:block;font-size:13px}
+.eq{font:700 30px/1.3 "Zen Maru Gothic",sans-serif}.eq u{color:var(--ac);text-decoration:none}
+.ten{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:270px;width:100%;margin:2px auto 8px}.ten i{aspect-ratio:1;border-radius:5px;background:#fff}.ten i.on{background:#ff5a5f}
+.cm{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;min-height:34px;margin:4px 0}.cm i{font-style:normal;font-weight:700;font-size:19px;line-height:30px;width:32px;border-radius:8px;background:#2b6fc0}.cm i.on{background:#ffd23f;color:#22182a}.cm small{opacity:.8}
+.pd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pd button{font-size:26px;line-height:1.2;background:linear-gradient(#fffdf4,#efe0c0);color:#1f4f9a;border:0;border-bottom:3px solid #8d7859}.keys button:disabled{opacity:.25}
+.ci{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px auto;max-width:330px}.ci button{width:44px;height:48px;padding:0;font-size:25px;background:linear-gradient(#fffdf4,#efe0c0);color:#2a1a14;border:0;border-bottom:3px solid #8d7859}
+.n9{grid-template-columns:repeat(9,minmax(0,1fr))}
+.ch.one{grid-template-columns:minmax(0,220px);justify-content:center}
+.dial{position:relative;width:228px;height:228px;margin:6px auto 0;border-radius:50%;background:#fffaf0;border:6px solid #b9822f}.dial button{position:absolute;width:44px;height:44px;min-height:0;margin:-22px;padding:0;border:0;border-radius:50%;background:none;color:#2a1a14;font-size:20px}.dial button.on{background:#ffd766}
+.dial span{position:absolute;left:calc(50% - 5px);bottom:50%;width:10px;height:27%;border-radius:5px;background:#d0202a;transform-origin:50% 100%}.dial em{position:absolute;left:calc(50% - 2.5px);bottom:50%;width:5px;height:31%;border-radius:3px;background:#1a1210}
+@media(max-height:560px){.dial{width:190px;height:190px}.dial button{width:36px;height:36px;margin:-18px}}
+@keyframes pu{50%{box-shadow:0 0 0 5px var(--ac)}}.pu{animation:pu 1.2s infinite}@media(prefers-reduced-motion:reduce){.pu{animation:none;outline:4px solid var(--ac)}}
+#bag{display:flex;gap:8px;align-items:center;justify-content:center;min-height:62px}
+#bag div{display:grid;justify-items:center;width:112px;font-size:13px;line-height:1.2;background:var(--pn);border:1px solid var(--ac);border-radius:12px;padding:2px 4px 5px}
+#bag canvas{width:52px;height:44px;object-fit:cover}
+#bag.none::before{content:"もちものなし";font-size:14px;opacity:.75;text-shadow:0 1px 4px #000}
+#spots{position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#title,#clear{position:fixed;inset:0;display:grid;padding:calc(20px + var(--st)) 20px calc(24px + var(--sb));overflow:auto}
+#title{align-content:space-between;background:linear-gradient(rgba(18,8,12,.72),rgba(18,8,12,0) 38%,rgba(18,8,12,.0) 48%,rgba(18,8,12,.88))}
+#title h1{font:700 min(64px,calc((100vw - 40px)/8.3))/1.08 "Kaisei Decol",serif;margin:4vh 0 0;text-align:center;text-shadow:0 4px 24px #000}
+#title p{text-align:center;margin:10px 0;text-shadow:0 1px 8px #000}
+#list{display:grid;gap:10px;width:100%;max-width:520px;margin:auto}
+#list button{display:grid;grid-template-columns:1fr auto;text-align:left;padding:10px 18px;align-items:center;line-height:1.35;border-left:0}
+#list span{font:700 21px/1.3 "Kaisei Decol",serif}
+#list small{font-size:14px;font-weight:500;opacity:.85;grid-column:1}
+#list i{font-style:normal;font-size:14px;color:var(--ac);grid-area:1/2/3/3}
+#clear{place-content:center;text-align:center;color:#2b1712;gap:14px;background:radial-gradient(#fffdf4,#ffe2a3 70%,#f3b75e)}
+#clear h2{font:700 clamp(36px,10vw,60px)/1.1 "Kaisei Decol",serif;margin:0}
+#clear h2{word-break:keep-all;font-size:clamp(32px,9vw,60px)}
+#clear p{margin:0;font-size:18px}
+#clear button{color:#fff;background:#5c1f2c;border:0;min-width:240px}
+#load{position:fixed;inset:0;display:grid;place-content:center;background:#140c10;text-align:center;font-size:18px;transition:opacity .6s}
+@media(max-height:560px){#panel{min-height:0;padding:6px 12px}#bag{min-height:0}.keys{grid-template-columns:repeat(10,minmax(0,1fr))}#title h1{margin-top:0}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="3Dの へや。ドラッグで 見まわし、タップで しらべる"></canvas>
+<div id="hud" hidden>
+<div id="top"><div id="bar"><button id="menu">ステージ</button><b id="name"></b><button id="rd" hidden>よむ</button><button id="snd" aria-pressed="true">音あり</button></div><div id="nav"></div></div>
+<div id="spots"></div>
+<div id="bot">
+<div id="tools"><button class="ar" id="lf" aria-label="左を むく"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="find">さがす</button><button id="hint">ヒント</button><button id="back" hidden>もどる</button><button class="ar" id="rt" aria-label="右を むく"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div>
+<div id="bag"></div><div id="panel" aria-live="polite"></div>
+</div></div>
+<div id="title" hidden><div><h1>だっしゅつゲーム</h1><p>へやを しらべて、とびらを あけよう</p></div><div id="list"></div></div>
+<div id="clear" hidden><h2>だっしゅつ せいこう</h2><p id="ctime"></p><button id="next"></button><button id="again">もういちど あそぶ</button><button id="home">ステージをえらぶ</button></div>
+<div id="load">へやを じゅんび しています…</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://unpkg.com/three@0.147.0/build/three.min.js"><\/script>')</script>
